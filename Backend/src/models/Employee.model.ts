@@ -156,8 +156,6 @@ const employeeSchema = new Schema<IEmployee, IEmployeeModel>(
   },
 );
 
-employeeSchema.index({ email: 1 });
-employeeSchema.index({ employeeId: 1 });
 employeeSchema.index({ department: 1 });
 employeeSchema.index({ status: 1 });
 employeeSchema.index({ role: 1 });
