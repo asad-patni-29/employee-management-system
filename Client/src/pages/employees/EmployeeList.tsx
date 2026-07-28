@@ -190,6 +190,7 @@ const EmployeeList = () => {
       <EmployeeListTable
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
+        fetchEmployeesList={fetchEmployeesList}
       />
     </div>
   );

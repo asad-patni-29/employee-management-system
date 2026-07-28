@@ -28,11 +28,13 @@ import type { Role, Employee } from "@/types";
 interface EmployeeListTableProps {
   currentPage: number;
   setCurrentPage: (page: number) => void;
+  fetchEmployeesList: () => void;
 }
 
 const EmployeeListTable: React.FC<EmployeeListTableProps> = ({
   currentPage,
   setCurrentPage,
+  fetchEmployeesList
 }) => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
@@ -78,6 +80,7 @@ const EmployeeListTable: React.FC<EmployeeListTableProps> = ({
       await dispatch(
         deleteEmployeeThunk({ id: confirmDialog.employeeId }),
       ).unwrap();
+      fetchEmployeesList()
       successToast("Employee deleted successfully");
       setConfirmDialog({ isOpen: false, employeeId: "", employeeName: "" });
     } catch (error) {
@@ -360,7 +363,7 @@ const EmployeeListTable: React.FC<EmployeeListTableProps> = ({
                           disabled={
                             deletingId === employee._id || deleteLoading
                           }
-                          className="text-red-600 hover:text-red-900 transition p-1 hover:bg-red-50 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="text-red-600 hover:text-red-900 transition p-1 hover:bg-red-50 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                           title="Delete"
                         >
                           <FiTrash2 className="w-5 h-5" />

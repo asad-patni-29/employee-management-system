@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import authService from './auth-service';
-import { successToast } from '@/shared/services/toast-service';
+import { successToast, ToastPosition } from '@/shared/services/toast-service';
 import type { LoginCredentials, SignUpData, ChangePasswordRequest } from './authTypes';
 
 /**
@@ -11,7 +11,7 @@ export const loginThunk = createAsyncThunk(
   async (credentials: LoginCredentials, { rejectWithValue }) => {
     try {
       const response = await authService.signIn(credentials);
-      successToast('Login successful!');
+      successToast('Login successful!', ToastPosition.TOP_RIGHT);
       return response;
     } catch (error: any) {
       return rejectWithValue(error.message || 'Login failed');
@@ -58,7 +58,7 @@ export const logoutThunk = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       await authService.logout();
-      successToast('Logged out successfully');
+      successToast('Logged out successfully', ToastPosition.TOP_RIGHT);
       return;
     } catch (error: any) {
       // Even if API call fails, we should logout locally

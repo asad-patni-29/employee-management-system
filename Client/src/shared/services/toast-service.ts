@@ -15,7 +15,7 @@ const timer = 3000;
 
 export const successToast = (message: string, position?: ToastPosition) => {
   toast.success(message, {
-    position: position ?? ToastPosition.BOTTOM_RIGHT,
+    position: position ?? ToastPosition.TOP_RIGHT,
     autoClose: timer,
   });
 };
